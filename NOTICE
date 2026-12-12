@@ -1,0 +1,11 @@
+NIGHTFALL — Erdős minimum overlap, 12 December 2026
+The Lean framework under Erdos36UpperBound/ comes from J. P. Samar,
+Copyright 2026 J. P. Samar, licensed under Apache-2.0.
+https://github.com/jsamar/erdos36-upper-bound-lean4/tree/aed3a50787937b0f6822c9d0280a14ed90318d84
+Kronecker.lean is unchanged. Defs.lean omits the original numerical targets.
+DiscreteBridge.lean retains the block and polynomial lemmas and drops the
+Fermat NTT path. DirectConv.lean omits the unused range checker. Updates
+to tactic and lemma names and minor lint fixes are marked in the sources.
+The NIGHTFALL instantiation, data generator and endpoints are separate.
+The predecessor witness builds on QUANTÆGIS and Corollary Labs. The MIT
+license and notices for those inputs are in certificate-data/LICENSE.

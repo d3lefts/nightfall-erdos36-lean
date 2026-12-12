@@ -1,0 +1,80 @@
+version: "v0.4"
+project:
+  name: "A 6,848-cell upper bound for the Erdős minimum overlap constant"
+  description: >-
+    We prove that the continuous Erdős minimum overlap constant is strictly below
+    0.380854895500517157. A rational step function on 6,848 equal cells of
+    [-1,1] has integral one and takes values in [0,1]. Its overlap with its
+    interval complement at every real shift is bounded by
+    13224609343046821613071484119988683/34723485241451659765797694201659392.
+    Lean checks the packed integer correlations and the passage to all real
+    shifts. The numerical witness refines an earlier NIGHTFALL construction.
+    The verification framework is adapted from J. P. Samar.
+  authors: ["Devin Wright"]
+  responsible_maintainers: ["Devin Wright"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B75", "11B30"]
+sources:
+  - title: "A 6,848-cell upper bound for the Erdős minimum overlap constant"
+    type: "original-proof"
+    relationship: "other"
+    note: "The new rational profile and its Lean instance are supplied here. The general proof method is inherited."
+  - title: "Erdős minimum overlap constant, entry 1b"
+    id: "https://github.com/teorth/optimizationproblems/blob/420acaf953f77b6d17b9d6ea78f8141d03e77cf7/constants/1b.md"
+    type: "other"
+    relationship: "background"
+    note: "Source of the continuous formulation and normalization."
+  - title: "Exact 54,784-cell minimum-overlap profile and checker"
+    authors: ["Devin Wright"]
+    id: "https://github.com/d3lefts/d3lefts/tree/5e8f9971b0c38d433e019375ab58c914f4184f90/research/erdos-minimum-overlap/2026-12-11"
+    type: "other"
+    relationship: "background"
+    note: "The search started from an eightfold coarsening of this NIGHTFALL profile."
+  - title: "QUANTÆGIS minimum overlap construction"
+    id: "https://github.com/quantaegis-research/erdos-minimum-overlap/tree/97bf27abfaec021f64261efa9eeb62ecc5b39d09"
+    type: "other"
+    relationship: "background"
+    note: "Predecessor of the NIGHTFALL seed, building on Corollary Labs."
+  - title: "A 6,848-cell upper bound for the Erdős minimum overlap problem"
+    authors: ["Lucas (Luke) Ivers"]
+    id: "https://doi.org/10.5281/zenodo.25111372"
+    type: "other"
+    relationship: "background"
+    note: "Independent profile used for numerical comparison after construction."
+related_formalizations:
+  - id: "https://github.com/jsamar/erdos36-upper-bound-lean4/tree/aed3a50787937b0f6822c9d0280a14ed90318d84"
+    relationship: "adapts"
+    note: >-
+      J. P. Samar's Apache-2.0 development supplies the admissibility definitions,
+      real-variable proof and block convolution verification method. We specialize
+      it to a new witness and prove a two-function integral statement and a
+      universal bound for the overlap supremum. See NOTICE for changes.
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI ChatGPT"]
+      tool_setup: "Numerical search, exact integer replay, Lean 4.36.0, mathlib and Nanoda."
+  notes: >-
+    AI assisted with the search, certificate generation, adaptation and writing
+    of Lean code, verification and submission preparation. Floating-point
+    optimization is outside the proof. The proof uses kernel reduction.
+review:
+  status: "self-assessed"
+  reviewers: ["Devin Wright"]
+  notes: >-
+    Devin Wright reports personal review and verification of the mathematical
+    claims, references and supporting information. Lean and Nanoda checks were
+    run on the author side. No independent review of this witness is claimed.
+status:
+  scope: "Nightfall.continuous and Nightfall.upper_bound in Solution.lean. The two Challenge placeholders are intentional."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+fidelity:
+  divergences: >-
+    The formalized target is the continuous constant 1b. The witness is measurable
+    and the bound holds for all real shifts. Neither optimality nor a discrete
+    asymptotic equivalence is claimed. The solution uses only propext,
+    Classical.choice and Quot.sound.
